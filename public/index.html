@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Bilete Twist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-mark">T</div>
+      <div>
+        <p class="eyebrow">TWIST ROMANIA</p>
+        <h1>BILETE <span>TWIST</span></h1>
+        <p class="sub">Extrage. Păstrează secretul. Dezvăluie.</p>
+      </div>
+    </header>
+
+    <section id="home" class="panel">
+      <h2>Intră în extragere</h2>
+      <p class="muted">Introdu codul primit de la administrator și numele tău.</p>
+      <label>Codul extragerii<input id="joinCode" maxlength="8" placeholder="Ex. A7K9Q2"></label>
+      <label>Numele tău<input id="joinName" maxlength="40" placeholder="Nume și prenume"></label>
+      <button id="joinBtn">Alege biletul</button>
+      <p id="joinMsg" class="message"></p>
+      <button class="link-button" id="showAdmin">Administrator</button>
+    </section>
+
+    <section id="admin" class="panel hidden">
+      <button class="link-button back" id="backHome">← Înapoi</button>
+      <h2>Panou administrator</h2>
+      <label>Parola administratorului<input id="adminPassword" type="password" placeholder="Parola setată în Cloudflare"></label>
+      <div class="two">
+        <label>Număr bilete<input id="total" type="number" min="1" max="200" value="10"></label>
+        <label>Bilete câștigătoare<input id="winners" type="number" min="0" max="200" value="1"></label>
+      </div>
+      <button id="createBtn">Creează extragerea</button>
+      <p id="adminMsg" class="message"></p>
+      <div id="roomAdmin" class="hidden result-box"></div>
+    </section>
+
+    <section id="participant" class="panel hidden">
+      <p class="eyebrow">PARTICIPANT</p>
+      <h2 id="welcome"></h2>
+      <div class="ticket" aria-label="Bilet ascuns"><span>TWIST</span><strong>?</strong><small>BILETUL TĂU</small></div>
+      <p id="participantStatus" class="muted center">Biletul tău este înregistrat. Așteaptă dezvăluirea.</p>
+      <p id="personalResult" class="personal-result hidden"></p>
+      <p class="muted center small" id="roomCodeLabel"></p>
+    </section>
+
+    <section id="room" class="panel hidden">
+      <p class="eyebrow">EXTRAGERE ACTIVĂ</p>
+      <h2>Camera <span id="roomCodeTitle"></span></h2>
+      <p class="muted"><strong id="joinedCount">0</strong> participanți înscriși</p>
+      <div id="roomResults" class="results muted">Rezultatele rămân ascunse până la dezvăluire.</div>
+      <button id="revealBtn" class="hidden">DEZVĂLUIE TOATE BILETELE</button>
+      <p id="roomMsg" class="message"></p>
+    </section>
+
+    <footer>BILETE TWIST <span>•</span> TWIST ROMANIA</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
